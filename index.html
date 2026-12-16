@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>KEY:VERSE</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0e0a28}
+  body{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #screen{display:block;image-rendering:pixelated;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
+</style>
+</head>
+<body>
+<canvas id="screen" width="320" height="180"></canvas>
+<script src="font9.js"></script>
+<script src="sound.js"></script>
+<script src="sprite.js"></script>
+<script src="data.js"></script>
+<script src="story.js"></script>
+<script src="game.js"></script>
+<script>
+  const start = () => KV.init(document.getElementById('screen'));
+  if (window.FONT9_DATA) {
+    new FontFace('Galmuri9', 'url(' + window.FONT9_DATA + ')').load()
+      .then(f => { document.fonts.add(f); start(); }).catch(start);
+  } else start();
+</script>
+</body>
+</html>
