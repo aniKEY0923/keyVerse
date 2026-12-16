@@ -304,6 +304,8 @@
     door: { p: { a: '#4a3a6a', b: '#9a6a44', c: '#ffe08a' }, d: ['.aaaaa.', '.abbba.', '.abbba.', '.abbca.', '.abbba.', '.abbba.', '.aaaaa.'] },
     star: { p: { a: '#ffe08a' }, d: ['...a...', '...a...', 'aaaaaaa', '.aaaaa.', '..aaa..', '.aa.aa.', '.a...a.'] },
     spk: { p: { a: '#cfc8f0', b: '#ffe08a' }, d: ['...a...', '..aa..b', 'aaaa.b.', 'aaaa.b.', 'aaaa.b.', '..aa..b', '...a...'] },
+    full: { p: { a: '#cfc8f0' }, d: ['aaa.aaa', 'a.....a', 'a.....a', '.......', 'a.....a', 'a.....a', 'aaa.aaa'] },
+    unfull: { p: { a: '#ffe08a' }, d: ['..a.a..', '..a.a..', 'aaa.aaa', '.......', 'aaa.aaa', '..a.a..', '..a.a..'] },
     spkOff: { p: { a: '#8a84b8', c: '#ff6a6a' }, d: ['...a...', '..aa...', 'aaaac.c', 'aaaa.c.', 'aaaac.c', '..aa...', '...a...'] },
     bell: { p: { a: '#ffd04a', b: '#c8902a', c: '#fff4b0' }, d: ['...a...', '..aaa..', '.acaaa.', '.acaaa.', '.aaaaa.', 'aaaaaaa', '...b...'] },
     phone: { p: { a: '#3a3a4a', b: '#8ac8ec', c: '#cfc8f0' }, d: ['.aaaaa.', '.abbba.', '.abbba.', '.abbba.', '.abbba.', '.aaaaa.', '.aacaa.'] },
@@ -366,6 +368,21 @@
     rect(x + 1, y + 1, 11, 11, over ? '#4a40a4' : '#332b72');
     icon(name, x + 3, y + 3);
     return b;
+  }
+  // 전체 화면 버튼: 브라우저가 지원할 때만(안드로이드 크롬 등). 홈 화면 앱으로 열었으면 이미 전체 화면이라 안 보임
+  function fullButton(x, y) {
+    const d = document, el = d.documentElement;
+    const standalone = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
+    if (standalone || !(d.fullscreenEnabled || d.webkitFullscreenEnabled)) return;
+    const on = !!(d.fullscreenElement || d.webkitFullscreenElement);
+    iconButton(x, y, on ? 'unfull' : 'full', () => {
+      if (on) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+      else {
+        const p = (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+        // 전체 화면이 되면 가로로 고정(되는 폰만)
+        if (p && p.then) p.then(() => { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); }).catch(() => {});
+      }
+    });
   }
   function toast(s) { ui.toast = { s, until: ui.t + 2200 }; }
   function drawToast() {
@@ -902,6 +919,7 @@
     }
     button(102, y, 116, 18, '새로 하기', () => { ui.screen = 'pick'; ui.pickSel = null; }, { left: true, icon: 'star' });
     if (window.Sfx) iconButton(300, 6, window.Sfx.on ? 'spk' : 'spkOff', () => { window.Sfx.toggle(); }, { sfx: false });
+    fullButton(285, 6);
     text('시제품 · 키메이커 도감을 읽어 주인공을 고릅니다', W / 2, 168, PAL.dim, 'center');
   }
 
@@ -1016,6 +1034,7 @@
       rect(200, 111, 112, 1, PAL.line);
       targets().forEach((t, i) => { const h = affRow(t, 114 + i * 10); if (h) hint = h; });
       if (window.Sfx) iconButton(177, 4, window.Sfx.on ? 'spk' : 'spkOff', () => { window.Sfx.toggle(); }, { sfx: false });
+      fullButton(162, 4);
     }
     msgBox(wrap(hint || S.msg || '', 176));
   }

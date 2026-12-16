@@ -2,8 +2,17 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>KEY:VERSE</title>
+<!-- 홈 화면에 추가하면 주소창 없이 전체 화면으로 열림 (안드로이드: manifest, 아이폰: apple- 태그) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e0a28">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="키버스">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <style>
   html,body{margin:0;height:100%;overflow:hidden;background:#0e0a28}
   body{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
