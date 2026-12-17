@@ -17,7 +17,7 @@
 
   let cv, g, S = null;
   const ui = { screen: 'title', mouse: { x: -1, y: -1 }, buttons: [], t: 0, toast: null, floats: [],
-    sel: null, style: 'cute', talk: null, panel: 'main', allOpen: false, noSave: false,
+    sel: null, style: 'cute', talk: null, panel: 'main', allOpen: true /* 시험 기간 기본 켬. 정식판은 false */, noSave: false,
     down: false, press: null, prev: null, fade: -1e9, card: null, cardHold: false, banner: null, seenDay: null, seenSlot: null,
     pickSel: null, hoverItem: null, letter: null, fast: false };
 
@@ -954,7 +954,7 @@
       } else k.abil.forEach((s, i) => styleChip(236 + i * 9, 137, s));
     } else {
       text('키를 골라 주세요', 262, 70, PAL.dim, 'center');
-      text(dex.length ? '도감에 있는 키만 고를 수 있어요' : '도감이 비었어요', 262, 84, PAL.dim, 'center');
+      text(ui.allOpen ? '지금은 모두 고를 수 있어요' : dex.length ? '도감에 있는 키만 고를 수 있어요' : '도감이 비었어요', 262, 84, PAL.dim, 'center');
     }
     button(208, 160, 108, 17, '이 키로 시작', () => { newGame(ui.pickSel); ui.screen = 'home'; ui.panel = 'main'; ui.seenDay = null; save(); }, { off: !ui.pickSel, icon: 'star', sfx: 'go' });
     button(4, 160, 132, 17, ui.allOpen ? '시험용 전체 열기: 켬' : '시험용 전체 열기: 끔', () => { ui.allOpen = !ui.allOpen; }, { on: ui.allOpen });
