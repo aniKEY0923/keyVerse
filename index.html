@@ -21,13 +21,14 @@
 </head>
 <body>
 <canvas id="screen" width="320" height="180"></canvas>
-<script src="font9.js"></script>
-<script src="sound.js"></script>
-<script src="sprite.js"></script>
-<script src="data.js"></script>
-<script src="story.js"></script>
-<script src="events.js"></script>
-<script src="game.js"></script>
+<!-- 파일을 고쳐 올릴 때마다 v= 번호를 모두 바꿔서 index.html 도 함께 올리기 (브라우저에 남은 예전 파일을 쓰지 않게) -->
+<script src="font9.js?v=20261218b"></script>
+<script src="sound.js?v=20261218b"></script>
+<script src="sprite.js?v=20261218b"></script>
+<script src="data.js?v=20261218b"></script>
+<script src="story.js?v=20261218b"></script>
+<script src="events.js?v=20261218b"></script>
+<script src="game.js?v=20261218b"></script>
 <script>
   const start = () => KV.init(document.getElementById('screen'));
   if (window.FONT9_DATA) {
